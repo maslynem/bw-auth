@@ -1,0 +1,4 @@
+rootProject.name = 'dy-auth'
+
+include 'auth-service-api'
+include 'auth-service'
