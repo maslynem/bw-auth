@@ -1,4 +1,4 @@
-rootProject.name = 'dy-auth'
+rootProject.name = 'bw-auth'
 
 include 'auth-service-api'
 include 'auth-service'
