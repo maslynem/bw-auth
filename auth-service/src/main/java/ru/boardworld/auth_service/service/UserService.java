@@ -5,6 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.boardworld.auth_service.dto.request.CreateUserDto;
+import ru.boardworld.auth_service.dto.response.ReadUserDto;
 import ru.boardworld.auth_service.exception.EmailAlreadyExistsException;
 import ru.boardworld.auth_service.exception.UserNotFoundException;
 import ru.boardworld.auth_service.exception.UsernameAlreadyExistsException;
@@ -73,6 +74,11 @@ public class UserService {
     public User findById(UUID id) {
         return userRepository.findById(id)
                 .orElseThrow(() -> new UserNotFoundException(id));
+    }
 
+    @Transactional(readOnly = true)
+    public ReadUserDto findReadDtoById(UUID id) {
+        User user = findById(id);
+        return userMapper.toDto(user);
     }
 }

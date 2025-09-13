@@ -11,13 +11,13 @@ import ru.boardworld.commons.web.security.config.HttpSecurityCustomizer;
 import ru.boardworld.commons.web.security.config.properties.AuthProperties;
 import ru.boardworld.commons.web.security.service.JwtCreator;
 import ru.boardworld.commons.web.security.service.PrivateKeyLoader;
-import ru.boardworld.commons.web.security.service.impl.JwtCreatorImpl;
+import ru.boardworld.commons.web.security.service.impl.DefaultJwtCreator;
 
 @Configuration
 public class BeanConfiguration {
     @Bean
     public JwtCreator jwtCreator(PrivateKeyLoader privateKeyLoader, AuthProperties authProperties) {
-        return new JwtCreatorImpl(privateKeyLoader, authProperties);
+        return new DefaultJwtCreator(privateKeyLoader, authProperties);
     }
 
     @Bean

@@ -3,7 +3,6 @@ spring:
     name: bw-auth
   liquibase:
     enabled: true
-    contexts: dev
   datasource:
     url: ${URL_DB:jdbc:postgresql://localhost:5432/db}
     username: ${USERNAME_DB:postgres}
@@ -12,12 +11,21 @@ spring:
   jpa:
     properties:
       hibernate:
-#        hbm2ddl:
-#          auto: validate
+        hbm2ddl:
+          auto: validate
         format_sql: false
         show_sql: true
     open-in-view: false
 
-dw:
+bw:
+  auth:
+    cleanup:
+      cron: 0 0 * * * *
   web:
-    base-url: ${DW_WEB_BASE_URL:/api/v1/auth}
+    base-url: ${BW_WEB_BASE_URL:/api/v1/auth}
+  web-security:
+    permissions:
+      - ${bw.web.base-url}/guest
+      - ${bw.web.base-url}/register
+      - ${bw.web.base-url}/login
+      - ${bw.web.base-url}/refresh

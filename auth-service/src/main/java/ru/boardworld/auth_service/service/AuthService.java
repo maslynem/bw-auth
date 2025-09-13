@@ -1,21 +1,23 @@
 package ru.boardworld.auth_service.service;
 
+import io.jsonwebtoken.Claims;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Service;
 import ru.boardworld.auth_service.dto.request.*;
 import ru.boardworld.auth_service.dto.response.TokenResponse;
-import ru.boardworld.auth_service.dto.response.UserResponse;
+import ru.boardworld.auth_service.dto.response.ReadUserDto;
 import ru.boardworld.auth_service.mapper.AuthenticatedMapper;
+import ru.boardworld.auth_service.mapper.UserMapper;
+import ru.boardworld.auth_service.model.token.RefreshTokenEntity;
 import ru.boardworld.auth_service.model.user.User;
-import ru.boardworld.commons.rest.exception.exception.db.EntityNotFoundException;
 import ru.boardworld.commons.web.security.dto.AccessTokenDto;
 import ru.boardworld.commons.web.security.dto.RefreshTokenDto;
 import ru.boardworld.commons.web.security.model.user.AuthenticatedUser;
 import ru.boardworld.commons.web.security.service.JwtCreator;
+import ru.boardworld.commons.web.security.service.JwtValidator;
 
 import java.util.UUID;
 
@@ -27,7 +29,7 @@ public class AuthService {
     private final UserService userService;
     private final RefreshTokenService refreshTokenService;
     private final JwtCreator jwtCreator;
-    private final AuthenticationManager authenticationManager;
+    private final JwtValidator jwtValidator;
 
     @Transactional
     public TokenResponse guestAuth(GuestRequest request) {
@@ -48,19 +50,31 @@ public class AuthService {
         return generateNewTokens(user);
     }
 
+    @Transactional
     public TokenResponse refreshToken(RefreshRequest request) {
-        return null;
+        String refreshToken = request.getRefreshToken();
+        // Валидация refresh token
+        Claims claims = jwtValidator.validateToken(refreshToken);
+        UUID id = UUID.fromString(claims.getSubject());
+        // Получение пользователя из refresh token
+        User user = userService.findById(id);
+        // Проверка существования refresh token в базе
+       refreshTokenService.findByTokenAndRevokedFalse(refreshToken);
+        return generateNewTokens(user);
     }
 
-    public void logout(LogoutRequest request) {
-
+    @Transactional
+    public void logout(AuthenticatedUser authenticatedUser) {
+        User user = userService.findById(authenticatedUser.getId());
+        refreshTokenService.revokeAllForUser(user);
     }
 
-    public UserResponse getCurrentUser() {
-        return null;
+    public ReadUserDto getCurrentUser(AuthenticatedUser authenticatedUser) {
+        return userService.findReadDtoById(authenticatedUser.getId());
     }
 
     private TokenResponse generateNewTokens(User user) {
+        refreshTokenService.revokeAllForUser(user);
         AuthenticatedUser authenticated = authenticatedMapper.toAuthenticated(user);
         // Генерация токенов
         AccessTokenDto accessToken = jwtCreator.generateAccessToken(authenticated);

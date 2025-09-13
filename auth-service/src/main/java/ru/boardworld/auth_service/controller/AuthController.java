@@ -2,19 +2,19 @@ package ru.boardworld.auth_service.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import ru.boardworld.auth_service.dto.request.*;
 import ru.boardworld.auth_service.dto.response.TokenResponse;
-import ru.boardworld.auth_service.dto.response.UserResponse;
+import ru.boardworld.auth_service.dto.response.ReadUserDto;
 import ru.boardworld.auth_service.service.AuthService;
 import ru.boardworld.commons.web.security.model.user.AuthenticatedUser;
 
 @RestController
-@RequestMapping("${dw.web.base-url}")
+@RequestMapping("${bw.web.base-url}")
 @RequiredArgsConstructor
 public class AuthController {
     private final AuthService authService;
@@ -47,14 +47,13 @@ public class AuthController {
     }
 
     @PostMapping("/logout")
-    public void logout(
-            @Valid @RequestBody LogoutRequest request) {
-        authService.logout(request);
+    public void logout(@AuthenticationPrincipal AuthenticatedUser authenticatedUser) {
+        authService.logout(authenticatedUser);
     }
 
     @GetMapping("/me")
-    public UserResponse getCurrentUser() {
-        return authService.getCurrentUser();
+    public ReadUserDto getCurrentUser(@AuthenticationPrincipal AuthenticatedUser authenticatedUser) {
+        return authService.getCurrentUser(authenticatedUser);
     }
 
 }

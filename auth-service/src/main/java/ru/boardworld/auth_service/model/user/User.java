@@ -1,10 +1,8 @@
 package ru.boardworld.auth_service.model.user;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
 import lombok.*;
-import lombok.experimental.FieldNameConstants;
+import org.hibernate.annotations.UpdateTimestamp;
 import ru.boardworld.auth_service.model.role.Role;
 
 import java.time.OffsetDateTime;
@@ -19,7 +17,6 @@ import java.util.UUID;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@FieldNameConstants
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -46,16 +43,22 @@ public class User {
     @Builder.Default
     private Boolean isActive = false;
 
-    @Column(name = "created_at", nullable = false)
+    @Column(name = "created_at", nullable = false, updatable = false)
     private OffsetDateTime createdAt;
 
     @Column(name = "updated_at", nullable = false)
+    @UpdateTimestamp
     private OffsetDateTime updatedAt;
 
     @Column(name = "last_login")
     private OffsetDateTime lastLogin;
 
-    @OneToMany //todo
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "user_roles",
+            joinColumns = @JoinColumn(name = "user_id", referencedColumnName = "id"),
+            inverseJoinColumns = @JoinColumn(name = "role_id", referencedColumnName = "id")
+    )
     @Builder.Default
     private Set<Role> roles = new LinkedHashSet<>();
 

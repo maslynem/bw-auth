@@ -9,6 +9,7 @@ allprojects {
     version = "0.0.1-SNAPSHOT"
     repositories {
         mavenCentral()
+        mavenLocal()
         maven {
             name = "github"
             url = uri("https://maven.pkg.github.com/maslynem/BoardWorld")
@@ -17,7 +18,6 @@ allprojects {
                 password = System.getenv("GITHUB_TOKEN") ?: project.findProperty("githubToken") ?: ""
             }
         }
-        mavenLocal()
     }
 
     java {
@@ -44,11 +44,16 @@ subprojects {
 
     dependencies {
 
+        implementation 'org.mapstruct:mapstruct:1.6.3'
         compileOnly 'org.projectlombok:lombok'
+
+        // Порядок processors: Lombok -> binding -> MapStruct
+        annotationProcessor 'org.mapstruct:mapstruct-processor:1.6.3'
         annotationProcessor 'org.projectlombok:lombok'
+        annotationProcessor "org.projectlombok:lombok-mapstruct-binding:0.2.0"
+
         testCompileOnly 'org.projectlombok:lombok'
         testAnnotationProcessor 'org.projectlombok:lombok'
-
         testImplementation 'org.springframework.boot:spring-boot-starter-test'
     }
     dependencyManagement {

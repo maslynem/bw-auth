@@ -5,10 +5,12 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.UUID;
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 public class LogoutRequest {
-    @NotBlank(message = "Refresh token обязателен")
-    private String refreshToken;
+    @NotBlank(message = "User Id обязателен")
+    private UUID userId;
 }
