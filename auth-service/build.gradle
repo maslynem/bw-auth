@@ -13,7 +13,7 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.liquibase:liquibase-core'
 
-    implementation 'ru.boardworld.commons:web-security-starter:1.0.3-SNAPSHOT'
+    implementation 'ru.boardworld.commons:web-security-starter:1.0.3'
 
     runtimeOnly 'org.postgresql:postgresql'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
