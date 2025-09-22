@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: bw-auth
+  liquibase:
+    enabled: true
+  datasource:
+    url: ${URL_DB:jdbc:postgresql://localhost:5432/db}
+    username: ${USERNAME_DB:postgres}
+    password: ${PASSWORD_DB:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    properties:
+      hibernate:
+        hbm2ddl:
+          auto: validate
+        format_sql: false
+        show_sql: true
+    open-in-view: false
+
+bw:
+  auth:
+    cleanup:
+      cron: 0 0 * * * *
+  web:
+    auth-base-url: ${BW_WEB_AUTH_BASE_URL:/api/v1/auth}
+    user-base-url: ${BW_WEB_USER_BASE_URL:/api/v1/user}
+  web-security:
+    permissions:
+      - ${bw.web.auth-base-url}/register
+      - ${bw.web.auth-base-url}/login
+      - ${bw.web.auth-base-url}/refresh
+      - ${bw.web.user-base-url}/check-username
+      - ${bw.web.user-base-url}/check-email
+
+logging:
+  level:
+    ru.boardworld.*: DEBUG

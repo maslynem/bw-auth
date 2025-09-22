@@ -1,2 +1,4 @@
-
+databaseChangeLog:
+  - include:
+      file: db/changelog/001-kan-30/create-init-tables.sql
 
