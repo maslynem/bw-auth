@@ -14,7 +14,6 @@ import java.util.UUID;
 public class ReadUserDto {
     private UUID id;
     private String username;
+    private String displayedName;
     private String email;
-    private UUID deviceId;
-    private Boolean isGuest;
 }

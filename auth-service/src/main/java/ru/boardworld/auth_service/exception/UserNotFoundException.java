@@ -1,15 +1,15 @@
 package ru.boardworld.auth_service.exception;
 
 
+import ru.boardworld.commons.rest.exception.exception.db.EntityNotFoundException;
+
 import java.util.UUID;
 
-//todo
-public class UserNotFoundException extends RuntimeException {
+public class UserNotFoundException extends EntityNotFoundException {
     public UserNotFoundException(String username) {
-        super(username);
+        super("User", username);
     }
-
     public UserNotFoundException(UUID id) {
-        super(id.toString());
+        super("User", id.toString());
     }
 }

@@ -7,7 +7,6 @@ import org.springframework.security.authentication.dao.DaoAuthenticationProvider
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import ru.boardworld.auth_service.service.AuthenticatedUserService;
-import ru.boardworld.commons.web.security.config.HttpSecurityCustomizer;
 import ru.boardworld.commons.web.security.config.properties.AuthProperties;
 import ru.boardworld.commons.web.security.service.JwtCreator;
 import ru.boardworld.commons.web.security.service.PrivateKeyLoader;
@@ -31,10 +30,5 @@ public class BeanConfiguration {
         authProvider.setUserDetailsService(userService);
         authProvider.setPasswordEncoder(passwordEncoder());
         return authProvider;
-    }
-
-    @Bean
-    public HttpSecurityCustomizer customizer(AuthenticationProvider daoAuthenticationProvider) {
-        return http -> http.authenticationProvider(daoAuthenticationProvider);
     }
 }

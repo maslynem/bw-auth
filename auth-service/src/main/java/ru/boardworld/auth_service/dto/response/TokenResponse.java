@@ -15,8 +15,6 @@ import java.util.UUID;
 @Builder
 public class TokenResponse {
     private UUID userId;
-    private UUID deviceId;
     private AccessTokenDto accessToken;
     private RefreshTokenDto refreshToken;
-    private Boolean isGuest;
 }

@@ -3,20 +3,17 @@
 -- changeset author:init_users_table
 CREATE TABLE users (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    displayed_name VARCHAR(50),
     username VARCHAR(50) UNIQUE,
     email VARCHAR(255) UNIQUE,
     password_hash TEXT,
-    device_id UUID UNIQUE NOT NULL,
-    is_guest BOOLEAN DEFAULT TRUE NOT NULL,
-    is_active BOOLEAN DEFAULT TRUE NOT NULL,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL,
     last_login TIMESTAMP WITH TIME ZONE
 );
 
-CREATE INDEX idx_users_device_id ON users(device_id);
 CREATE INDEX idx_users_email ON users(email);
-CREATE INDEX idx_users_username ON users(username);
+CREATE INDEX idx_users_login ON users(username);
 
 -- changeset author:init_roles_table
 CREATE TABLE roles (

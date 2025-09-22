@@ -22,10 +22,16 @@ bw:
     cleanup:
       cron: 0 0 * * * *
   web:
-    base-url: ${BW_WEB_BASE_URL:/api/v1/auth}
+    auth-base-url: ${BW_WEB_AUTH_BASE_URL:/api/v1/auth}
+    user-base-url: ${BW_WEB_USER_BASE_URL:/api/v1/user}
   web-security:
     permissions:
-      - ${bw.web.base-url}/guest
-      - ${bw.web.base-url}/register
-      - ${bw.web.base-url}/login
-      - ${bw.web.base-url}/refresh
+      - ${bw.web.auth-base-url}/register
+      - ${bw.web.auth-base-url}/login
+      - ${bw.web.auth-base-url}/refresh
+      - ${bw.web.user-base-url}/check-username
+      - ${bw.web.user-base-url}/check-email
+
+logging:
+  level:
+    ru.boardworld.*: DEBUG

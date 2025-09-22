@@ -23,7 +23,10 @@ public class User {
     @Column(name = "id", nullable = false)
     private UUID id;
 
-    @Column(name = "username", length = 50)
+    @Column(name = "displayed_name", length = 50)
+    private String displayedName;
+
+    @Column(name = "username", length = 50, unique = true)
     private String username;
 
     @Column(name = "email")
@@ -31,17 +34,6 @@ public class User {
 
     @Column(name = "password_hash")
     private String passwordHash;
-
-    @Column(name = "device_id", nullable = false)
-    private UUID deviceId;
-
-    @Column(name = "is_guest", nullable = false)
-    @Builder.Default
-    private Boolean isGuest = false;
-
-    @Column(name = "is_active", nullable = false)
-    @Builder.Default
-    private Boolean isActive = false;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private OffsetDateTime createdAt;

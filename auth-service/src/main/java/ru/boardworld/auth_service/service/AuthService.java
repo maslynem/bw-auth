@@ -4,14 +4,12 @@ import io.jsonwebtoken.Claims;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Service;
-import ru.boardworld.auth_service.dto.request.*;
-import ru.boardworld.auth_service.dto.response.TokenResponse;
+import ru.boardworld.auth_service.dto.request.CreateUserDto;
+import ru.boardworld.auth_service.dto.request.RefreshRequest;
 import ru.boardworld.auth_service.dto.response.ReadUserDto;
+import ru.boardworld.auth_service.dto.response.TokenResponse;
 import ru.boardworld.auth_service.mapper.AuthenticatedMapper;
-import ru.boardworld.auth_service.mapper.UserMapper;
-import ru.boardworld.auth_service.model.token.RefreshTokenEntity;
 import ru.boardworld.auth_service.model.user.User;
 import ru.boardworld.commons.web.security.dto.AccessTokenDto;
 import ru.boardworld.commons.web.security.dto.RefreshTokenDto;
@@ -30,12 +28,6 @@ public class AuthService {
     private final RefreshTokenService refreshTokenService;
     private final JwtCreator jwtCreator;
     private final JwtValidator jwtValidator;
-
-    @Transactional
-    public TokenResponse guestAuth(GuestRequest request) {
-        User user = userService.findOrCreateGuest(request.getDeviceId());
-        return generateNewTokens(user);
-    }
 
     @Transactional
     public TokenResponse register(CreateUserDto request) {
@@ -83,10 +75,8 @@ public class AuthService {
         refreshTokenService.save(user, refreshToken);
         return new TokenResponse(
                 user.getId(),
-                user.getDeviceId(),
                 accessToken,
-                refreshToken,
-                user.getIsGuest()
+                refreshToken
         );
     }
 }
