@@ -6,11 +6,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.boardworld.auth_service.mapper.RefreshTokenMapper;
 import ru.boardworld.auth_service.model.token.RefreshTokenEntity;
-import ru.boardworld.auth_service.model.user.User;
 import ru.boardworld.auth_service.repository.RefreshTokenRepository;
 import ru.boardworld.commons.web.security.dto.RefreshTokenDto;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -20,8 +20,8 @@ public class RefreshTokenService {
     private final PasswordEncoder passwordEncoder;
 
     @Transactional
-    public RefreshTokenEntity save(User user, RefreshTokenDto tokenDto) {
-        RefreshTokenEntity refreshTokenEntity = refreshTokenMapper.toEntity(tokenDto, user);
+    public RefreshTokenEntity save(RefreshTokenDto tokenDto, UUID userId) {
+        RefreshTokenEntity refreshTokenEntity = refreshTokenMapper.toEntity(tokenDto, userId);
         return refreshTokenRepository.save(refreshTokenEntity);
     }
 
@@ -43,8 +43,8 @@ public class RefreshTokenService {
     }
 
     @Transactional
-    public void revokeAllForUser(User user) {
-        List<RefreshTokenEntity> tokens = refreshTokenRepository.findByUser(user);
+    public void revokeAllForUser(UUID userId) {
+        List<RefreshTokenEntity> tokens = refreshTokenRepository.findByUserId(userId);
         tokens.forEach(t -> t.setRevoked(true));
         refreshTokenRepository.saveAll(tokens);
     }

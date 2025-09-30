@@ -1,12 +1,7 @@
 package ru.boardworld.auth_service.model.token;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Size;
 import lombok.*;
-import lombok.experimental.FieldNameConstants;
-import org.hibernate.annotations.OnDelete;
-import org.hibernate.annotations.OnDeleteAction;
-import ru.boardworld.auth_service.model.user.User;
 
 import java.time.OffsetDateTime;
 import java.util.UUID;
@@ -24,10 +19,8 @@ public class RefreshTokenEntity {
     @Column(name = "id", nullable = false)
     private UUID id;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @OnDelete(action = OnDeleteAction.CASCADE)
-    @JoinColumn(name = "user_id", nullable = false)
-    private User user;
+    @Column(name = "user_id", nullable = false)
+    private UUID userId;
 
     @Column(name = "token_hash", nullable = false)
     private String tokenHash;

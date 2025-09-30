@@ -6,23 +6,22 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ru.boardworld.auth_service.exception.UserNotFoundException;
 import ru.boardworld.auth_service.mapper.AuthenticatedMapper;
-import ru.boardworld.auth_service.repository.UserRepository;
 import ru.boardworld.commons.web.security.model.user.AuthenticatedUser;
+import ru.boardworld.user.api.UserServiceApi;
+import ru.boardworld.user.dto.response.internal.InReadUserDto;
 
 @Service
 @RequiredArgsConstructor
 @Slf4j
 public class AuthenticatedUserService implements UserDetailsService {
-    private final UserRepository userRepository;
+    private final UserServiceApi userServiceApi;
     private final AuthenticatedMapper authenticatedMapper;
 
     @Override
     @Transactional(readOnly = true)
     public AuthenticatedUser loadUserByUsername(String username) throws UsernameNotFoundException {
-        return userRepository.findByUsername(username)
-                .map(authenticatedMapper::toAuthenticated)
-                .orElseThrow(() -> new UserNotFoundException(username));
+        InReadUserDto userDto = userServiceApi.findByUsername(username);
+        return authenticatedMapper.toAuthenticated(userDto);
     }
 }
