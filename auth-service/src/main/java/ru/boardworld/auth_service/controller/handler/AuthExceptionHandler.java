@@ -1,4 +1,4 @@
-package ru.boardworld.auth_service.handler;
+package ru.boardworld.auth_service.controller.handler;
 
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
@@ -21,6 +21,7 @@ import ru.boardworld.commons.web.security.model.errorCode.SecurityErrorCode;
 public class AuthExceptionHandler {
     private final ApiErrorFactory apiErrorFactory;
     private final ApiErrorLogger apiErrorLogger;
+
     /**
      * --- 401: Authentication error ---
      * Обрабатывает ошибки аутентификации, например, неверный пароль при логине.

@@ -19,12 +19,13 @@ spring:
 
 bw:
   auth:
+    secret: ${BW_AUTH_SECRET:secret}
     cleanup:
       cron: 0 0 * * * *
   web:
     auth-base-url: ${BW_WEB_AUTH_BASE_URL:/api/v1/auth}
     user:
-      url: http://localhost:8081
+      url: ${BW_WEB_USER_URL:http://localhost:8081}
   web-security:
     permissions:
       - ${bw.web.auth-base-url}/register
